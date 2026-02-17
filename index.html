@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بخت رمضان مع شيماء 🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700&family=Changa:wght@500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #6247aa; /* لون بنفسجي مبهج */
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+        }
+
+        .game-container {
+            text-align: center;
+        }
+
+        /* الفانوس اللي بيطير */
+        .magic-lantern {
+            font-size: 100px;
+            cursor: pointer;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px #ffca3a);
+            user-select: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-30px) rotate(-5deg); }
+        }
+
+        /* كارت التهنئة */
+        .wish-card {
+            display: none;
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 300px;
+            margin-top: 20px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .wish-card h2 { color: #6247aa; margin: 0 0 10px 0; }
+        
+        .btn-reset {
+            background: #ffca3a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-family: 'Changa', sans-serif;
+            font-weight: bold;
+        }
+
+        .cloud { position: absolute; font-size: 40px; opacity: 0.3; z-index: -1; }
+    </style>
+</head>
+<body>
+
+    <div class="cloud" style="top: 10%; left: 10%;">☁️</div>
+    <div class="cloud" style="top: 20%; right: 15%;">☁️</div>
+    <div class="cloud" style="bottom: 15%; left: 20%;">☁️</div>
+
+    <div class="game-container">
+        <div id="intro">
+            <h1 style="font-family: 'Changa';">يا بختك يا رمضان مع شيماء!</h1>
+            <p>دوس على الفانوس السحري وشوف رسالتك ✨</p>
+            <div class="magic-lantern" onclick="openLantern()">🏮</div>
+        </div>
+
+        <div class="wish-card" id="card">
+            <h2 id="cardTitle">أهلي وعزوتي ❤️</h2>
+            <p id="cardMsg"></p>
+            <button class="btn-reset" onclick="resetGame()">جرب حظك تاني 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const wishes = [
+            { title: "لأصحابي ❤️", msg: "كل رمضان وإحنا شلة واحدة وضحكتنا مسمعة الدنيا! رمضان كريم يا حبايب قلبي." },
+            { title: "لأهلي الطيبين ✨", msg: "أنتم بركة رمضان ونور البيت، كل سنة وأنتم منورين حياتي يا أغلى الناس." },
+            { title: "دعوة ليك 🤲", msg: "يا رب يبارك في أيامك ويجعل رمضان ده فاتحة خير وسعادة عليك." },
+            { title: "من شيماء ليك 🌙", msg: "حبيت أقولك إن رمضان أحلى بوجودك.. كل سنة وأنت طيب وبخير." }
+        ];
+
+        function openLantern() {
+            // فرقعة الكونفيتي
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ffca3a', '#6247aa', '#ffffff']
+            });
+
+            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
+            
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('card').style.display = 'block';
+            
+            document.getElementById('cardTitle').innerText = randomWish.title;
+            document.getElementById('cardMsg').innerText = randomWish.msg;
+        }
+
+        function resetGame() {
+            document.getElementById('intro').style.display = 'block';
+            document.getElementById('card').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
